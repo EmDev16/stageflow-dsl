@@ -1,0 +1,46 @@
+# StageFlow – Learning log (ANTLR 4)
+
+How I learned ANTLR 4 for the Short-Burst project. One entry per study session: date, source, what I did, what I learned, what went wrong.
+
+## Sources
+
+| Date | Source | Link | What I learned |
+|---|---|---|---|
+| | ANTLR official site / docs | https://www.antlr.org | |
+| | ANTLR 4 getting started (GitHub docs) | https://github.com/antlr/antlr4/blob/master/doc/getting-started.md | |
+| 2026-12-14 | Google search + AI | Finding how to set up ANTLR in IntelliJ and test a first grammar | Ran and tested the grammar myself in ANTLR Preview; found the plugin conflict myself |
+
+## Session log
+
+### 2026-12-14 – First tiny grammar (Hello.g4)
+- **Goal:** Build and test a minimal ANTLR grammar before starting the StageFlow grammar.
+- **What I did (commands, files):** Searched on Google how to start with ANTLR in IntelliJ and followed the steps. Installed the ANTLR plugin in IntelliJ. Created `src/main/antlr/Hello.g4` with a `greet` rule. Tested the rule in the ANTLR Preview window.
+- **What went wrong and how I fixed it:** Testing the rule did not work at first. The cause was that I had also installed "ANTLR Plus" (the plugin with the purple icon), which immediately binds the grammar rules and got in the way. I tested in ANTLR Preview instead, and there it worked.
+- **What I learned:** Two plugins for the same language can conflict in IntelliJ; ANTLR Preview is the place to quickly test a rule against input.
+
+## Tiny tutorial grammar (Step 2)
+- **Grammar I built (e.g. `hello NAME`):**
+
+```antlr
+grammar Hello;
+greet : 'hello' ID ;
+ID : [a-zA-Z]+ ;
+WS : [ \t\r\n]+ -> skip ;
+```
+- **How I generated and ran the lexer/parser:** Tested with the IntelliJ ANTLR plugin's ANTLR Preview (right-click the `greet` rule → Test Rule, then type input).
+- **Parse tree screenshot or description (IntelliJ ANTLR plugin / `TestRig -gui`):**
+
+## In my own words
+- **Lexer rules vs parser rules:**
+- **Parse tree:**
+- **Listener vs visitor (and why StageFlow uses a visitor):**
+
+## 3 things that surprised me or went wrong (video material)
+1. ANTLR Plus and the ANTLR plugin conflicted: testing a rule did not work until I used ANTLR Preview.
+2.
+3.
+
+## AI use
+| Date | Tool | What I used it for | What I checked or changed myself |
+|---|---|---|---|
+| 2026-12-14 | Google search + AI | Finding how to set up ANTLR in IntelliJ and test a first grammar | Ran and tested the grammar myself in ANTLR Preview; found the plugin conflict myself |
