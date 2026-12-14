@@ -12,6 +12,12 @@ How I learned ANTLR 4 for the Short-Burst project. One entry per study session: 
 
 ## Session log
 
+### 2026-12-14 – Project setup problems (git, JAVA_HOME, IntelliJ crash)
+- **Goal:** Get the project building with Maven and pushed to GitHub.
+- **What I did (commands, files):** Ran `git init`, committed and pushed to https://github.com/EmDev16/stageflow-dsl. Set `JAVA_HOME` to IntelliJ's JDK (`.jdks\openjdk-21.0.2`) so `./mvnw clean compile` works. Configured the ANTLR Maven plugin to read grammars from `src/main/antlr` and generate a visitor. Added `gen/` to `.gitignore`.
+- **What went wrong and how I fixed it:** `mvnw` failed with "JAVA_HOME not found" (fixed by setting JAVA_HOME). The folder was not a git repo yet (fixed with `git init` + remote). IntelliJ crashed on startup because of conflicting ANTLR plugins (see surprise #2).
+- **What I learned:** Maven needs JAVA_HOME even if IntelliJ has a JDK; the ANTLR Maven plugin looks in `src/main/antlr4` by default; IDE problems can be diagnosed from `idea.log`.
+
 ### 2026-12-14 – First tiny grammar (Hello.g4)
 - **Goal:** Build and test a minimal ANTLR grammar before starting the StageFlow grammar.
 - **What I did (commands, files):** Searched on Google how to start with ANTLR in IntelliJ and followed the steps. Installed the ANTLR plugin in IntelliJ. Created `src/main/antlr/Hello.g4` with a `greet` rule. Tested the rule in the ANTLR Preview window.
@@ -37,7 +43,7 @@ WS : [ \t\r\n]+ -> skip ;
 
 ## 3 things that surprised me or went wrong (video material)
 1. ANTLR Plus and the ANTLR plugin conflicted: testing a rule did not work until I used ANTLR Preview.
-2.
+2. IntelliJ would not start anymore (internal error). I had installed three ANTLR plugins (ANTLR v4, ANTLR4 Helper, ANTLR v4 Grammar). In `idea.log` I found the cause: `ImplementationConflictException: Language with ID 'ANTLRv4' is already registered`, because two plugins registered the same language. IntelliJ also kept running in the background, so clicking it again did nothing. Fix: disabled the extra plugins via `disabled_plugins.txt`, killed the stuck `idea64` process, and kept only the official ANTLR v4 plugin. Lesson: install one plugin per tool, and check the IDE log when something fails.
 3.
 
 ## AI use
