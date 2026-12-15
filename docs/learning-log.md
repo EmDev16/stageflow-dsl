@@ -35,6 +35,16 @@ WS : [ \t\r\n]+ -> skip ;
 ```
 - **How I generated and ran the lexer/parser:** Tested with the IntelliJ ANTLR plugin's ANTLR Preview (right-click the `greet` rule → Test Rule, then type input).
 - **Parse tree screenshot or description (IntelliJ ANTLR plugin / `TestRig -gui`):**
+- **Test inputs and results (2026-12-15):**
+
+| Input | Result | My explanation |
+|---|---|---|
+| `hello Sam` | Works | Matches `'hello'` followed by an `ID` |
+| `hello Sam2` | Error: the `2` is not recognized | `ID` only allows letters, so the lexer has no rule for `2` |
+| `hello` | Error: `ID` missing | The `greet` rule needs a name after `hello` |
+| `Hello Sam` | Error | The greet rule says `'hello'` in lowercase, so `Hello` does not match it |
+
+What I noticed: the rules have to be very specific. ANTLR only accepts exactly what the grammar describes.
 
 ## In my own words
 - **Lexer rules vs parser rules:**
@@ -44,7 +54,7 @@ WS : [ \t\r\n]+ -> skip ;
 ## 3 things that surprised me or went wrong (video material)
 1. ANTLR Plus and the ANTLR plugin conflicted: testing a rule did not work until I used ANTLR Preview.
 2. IntelliJ would not start anymore (internal error). I had installed three ANTLR plugins (ANTLR v4, ANTLR4 Helper, ANTLR v4 Grammar). In `idea.log` I found the cause: `ImplementationConflictException: Language with ID 'ANTLRv4' is already registered`, because two plugins registered the same language. IntelliJ also kept running in the background, so clicking it again did nothing. Fix: disabled the extra plugins via `disabled_plugins.txt`, killed the stuck `idea64` process, and kept only the official ANTLR v4 plugin. Lesson: install one plugin per tool, and check the IDE log when something fails.
-3.
+3. The rules need to be very specific: only `hello Sam` worked; `hello Sam2`, `hello` and `Hello Sam` all gave errors.
 
 ## AI use
 | Date | Tool | What I used it for | What I checked or changed myself |
