@@ -1,0 +1,21 @@
+// Romeo and Juliet - Act 2, Scene 2 (the balcony scene), simplified blocking.
+// Juliet's balcony is upstage left; Romeo is in the garden below.
+STAGE 10 x 6;
+
+ACTOR Romeo enters downstage_right in 3s;
+Romeo looks at upstage_left;      // he notices a light in the window
+wait 2s;
+ACTOR Juliet enters upstage_left in 2s;   // Juliet appears on the balcony
+Juliet turns to audience;
+wait 3s;                          // Romeo watches her, unseen
+Romeo moves to stage_right in 2s;
+Romeo feels nervous;
+Juliet looks at upstage;          // she speaks to the night, thinking she is alone
+wait 4s;
+Romeo moves to center in 2s;      // he steps out of the shadows
+Juliet looks at Romeo;
+Romeo looks at Juliet;
+Juliet feels surprised;
+wait 3s;
+Romeo moves to upstage in 3s;     // he comes closer to the balcony
+Juliet looks at Romeo;

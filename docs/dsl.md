@@ -179,6 +179,33 @@ Anna feels nervous;
 Anna steps back;
 ```
 
+### Real scene (`examples/balcony.stage`)
+
+A simplified blocking of the balcony scene from *Romeo and Juliet* (Act 2, Scene 2), to show the language works for a real, well-known scene. Only movement and focus are written; the dialogue stays in the script of the play.
+
+```
+// Juliet's balcony is upstage left; Romeo is in the garden below.
+STAGE 10 x 6;
+
+ACTOR Romeo enters downstage_right in 3s;
+Romeo looks at upstage_left;
+wait 2s;
+ACTOR Juliet enters upstage_left in 2s;
+Juliet turns to audience;
+wait 3s;
+Romeo moves to stage_right in 2s;
+Romeo feels nervous;
+Juliet looks at upstage;
+wait 4s;
+Romeo moves to center in 2s;
+Juliet looks at Romeo;
+Romeo looks at Juliet;
+Juliet feels surprised;
+wait 3s;
+Romeo moves to upstage in 3s;
+Juliet looks at Romeo;
+```
+
 ### Broken (`examples/broken.stage`) – for tests and the demo
 
 ```
@@ -210,3 +237,4 @@ Expected errors:
 - Simultaneous moves
 - Raw coordinates (`moves to (3, 2)`) and positions like "between center and stage_left"
 - Case-insensitive keywords
+- Stage shapes: `STAGE thrust 12 x 8;`, `STAGE horseshoe 12 x 8;`, `STAGE arena 12 x 8;`. v1 only has the classic rectangular (proscenium) stage. The `STAGE` command was kept so a shape word can be added before the size later without breaking existing scripts.
