@@ -1,0 +1,18 @@
+/* Simple look with sharp, square corners everywhere. */
+.root {
+    -fx-font-size: 13px;
+}
+
+.button, .text-field, .text-area, .combo-box-base, .menu-button, .list-view, .split-pane,
+.text-area .content, .list-cell, .context-menu, .menu-item {
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+}
+
+.text-area .content {
+    -fx-background-color: #fbfaf7;
+}
+
+.list-view {
+    -fx-font-family: "Monospaced";
+}

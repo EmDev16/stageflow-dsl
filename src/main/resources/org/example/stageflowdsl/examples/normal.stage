@@ -1,0 +1,13 @@
+// Scene 1: the meeting
+STAGE 10 x 6;
+
+ACTOR Anna enters stage_right in 2s;
+ACTOR Sam enters upstage_left;
+wait 1s;
+Sam moves to center in 3.0s;
+Anna looks at Sam;
+Sam turns to audience;
+Sam sits;
+wait 2s;
+Anna feels nervous;
+Anna steps back;

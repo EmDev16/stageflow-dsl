@@ -1,0 +1,2 @@
+ACTOR Sam enters stage_left;
+Sam moves to center in 2s;

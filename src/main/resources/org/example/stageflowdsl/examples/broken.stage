@@ -1,0 +1,7 @@
+ACTOR Sam enters stage_left;
+Sam moves to centre in 2s;
+Tom moves to center in 1s;
+ACTOR Sam enters center;
+Sam sits;
+Sam moves to upstage in 2s;
+Sam moves to center in 2.0
