@@ -47,9 +47,42 @@ WS : [ \t\r\n]+ -> skip ;
 What I noticed: the rules have to be very specific. ANTLR only accepts exactly what the grammar describes.
 
 ## In my own words
-- **Lexer rules vs parser rules:**
-- **Parse tree:**
-- **Listener vs visitor (and why StageFlow uses a visitor):**
+- **Lexer rules vs parser rules:** The lexer decides what the words are (tokens), the parser decides if they are in the right order. `hello Sam2` failed in the lexer (no rule for `2`), `Hello Sam` and `hello` failed in the parser.
+
+
+## StageFlow grammar – attempt 1 (2026-12-16, without hints, 2 Google searches)
+
+```antlr
+grammar StageFlow;
+script     : stageDecl? command* EOF ;
+stageDecl  : NUMBER STAGE NUMBER ;
+command    : enterCmd | moveCmd | waitCmd ;
+enterCmd   : ACTOR ID STAGE DURATION SEMI ;
+moveCmd    : ACTOR ID MOVES TO ID STAGE DURATION ;
+waitCmd    : STAGE WAIT PLUS DURATION ;
+ACTOR : 'ACTOR' ;
+STAGE : "ENTERS", "MOVES", "TO", "IN", "WAIT", "X" ;
+DURATION : MINUTES | SECONDS ;
+fragment MINUTES : [0-9] ;
+fragment SECONDS : [0-9] ;
+NUMBER   : [1-40] ;
+ID       : [a-zA-Z]+ | [0-9] ;
+SEMI     : ';' ;
+COMMENT  : '//' -> skip ;
+WS       : [ \t\r\n]+ -> skip ;
+```
+
+What was right: the structure (parser rules lowercase, lexer rules uppercase), `script` with `stageDecl?`, `command*` and `EOF`, `command` as alternatives, `SEMI`, `WS -> skip`, and using `fragment`.
+
+What was wrong (from the review): all keywords in one token (and with double quotes and commas); keywords in capitals while my DSL uses lowercase; wrong word order in `stageDecl` and missing `;`; `enterCmd`/`moveCmd`/`waitCmd` did not follow my syntax; `[1-40]` is a set of characters, not a number range; the duration had no unit; `COMMENT` only skipped the two slashes.
+
+Attempt 2 (typed by me after the review): `docs/learning/StageFlow-attempt2-mine.g4`. It still had two typos (`[a-zA-A0-9_]` and the COMMENT rule) which were fixed in the final grammar.
+
+**My answers to the review questions:**
+1. *Why does `2s` become a DURATION and not NUMBER + ID?* Using DURATION makes it easier to write times like `1.5s`. (Correction: the reason is that ANTLR's lexer always takes the longest match – DURATION matches `2s`, NUMBER only `2`.)
+2. *Why can't an actor be called `x`?* Because `x` is already a keyword with its own token.
+
+**What I learned:** you need to be very intentional in your parser rules when using the lexer, which I didn't always do if you compare. Every word has its own token. Optional is between brackets.
 
 ## 3 things that surprised me or went wrong (video material)
 1. ANTLR Plus and the ANTLR plugin conflicted: testing a rule did not work until I used ANTLR Preview.
@@ -60,3 +93,5 @@ What I noticed: the rules have to be very specific. ANTLR only accepts exactly w
 | Date | Tool | What I used it for | What I checked or changed myself |
 |---|---|---|---|
 | 2026-12-14 | Google search + AI | Finding how to set up ANTLR in IntelliJ and test a first grammar | Ran and tested the grammar myself in ANTLR Preview; found the plugin conflict myself |
+| 2026-12-16 | Claude | Review of my grammar attempt 1: explanation of each mistake and a corrected version | Typed the corrected grammar myself; answered the review questions |
+| 2026-12-17 | Claude | Because of the deadline: wrote the Java application (visitor, timeline, JavaFX UI, thread pool, JDBC, tests), extended the grammar with the Should/Could commands, and wrote docs/explanation.md | Studying the code with docs/explanation.md; running the app and the tests myself |
